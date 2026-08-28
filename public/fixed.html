@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FIXED: persisted publicPath + hostile loader</title>
+<h1>fixed.html</h1>
+<p>Same hostile fetch+eval loader, but the widget persists/derives its public path itself.</p>
+<script>
+  fetch("/cdn/widget-fixed.js").then(r => r.text()).then(eval);
+</script>

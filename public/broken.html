@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>BROKEN: auto publicPath + hostile loader</title>
+<h1>broken.html</h1>
+<p>Hostile loader fetches the widget and evals it inline — src is lost before webpack's auto-detection runs.</p>
+<script>
+  fetch("/cdn/widget-broken.js").then(r => r.text()).then(eval);
+</script>

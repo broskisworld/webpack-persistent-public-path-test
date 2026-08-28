@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FIXED: src attribute stripped right after load</title>
+<h1>stripped.html</h1>
+<p>Widget loads normally, then the host app strips the src attribute before the lazy chunk import fires.</p>
+<script src="/cdn/widget-fixed.js"></script>
+<script>
+  document.querySelectorAll("script[src*='widget']").forEach(s => s.removeAttribute("src"));
+</script>
