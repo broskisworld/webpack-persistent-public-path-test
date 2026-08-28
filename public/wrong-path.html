@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>BROKEN (silent): auto publicPath grabs another script's URL</title>
+<h1>wrong-path.html</h1>
+<p>The production failure mode: a third-party script with a src is on the page, and the hostile
+loader evals our widget inline. Webpack's auto detection can't see our src, falls back to scanning
+script tags, and silently adopts the vendor script's URL — the widget starts fine, then every
+chunk import 404s off <code>/vendor/</code>.</p>
+<script src="/vendor/analytics.js"></script>
+<script>
+  fetch("/cdn/widget-broken.js").then(r => r.text()).then(eval);
+</script>
